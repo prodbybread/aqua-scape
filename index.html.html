@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aqua Scape – Backyard Transformations</title>
+  <meta name="description" content="Local pool company in El Paso transforming backyards with custom pools, remodels, and weekly service." />
+  <style>
+    :root {
+      --sky: #0ea5e9;
+      --sky-700:#0369a1;
+      --ink:#0f172a;
+      --muted:#475569;
+      --paper:#ffffff;
+      --paper-2:#f8fafc;
+      --border:#e2e8f0;
+      --shadow: 0 6px 24px rgba(2, 6, 23, .08);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color:var(--ink); background:var(--paper)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1120px;margin:0 auto;padding:0 24px}
+    .btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600}
+    .btn-primary{background:var(--sky);color:white;box-shadow:var(--shadow)}
+    .btn-ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff}
+    .section{padding:72px 0}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Nav */
+    .nav{position:fixed;inset-inline:0;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+    .nav .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .nav .links{display:none;gap:20px;align-items:center}
+    .nav .links a{font-size:14px;color:#0f172a}
+    .nav .cta{margin-left:8px}
+    .burger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:#fff}
+    @media(min-width:768px){
+      .burger{display:none}
+      .nav .links{display:flex}
+    }
+    .mobile{display:none;padding:0 24px 16px}
+    .mobile a{display:block;padding:10px 12px;border-radius:12px}
+
+    /* Hero */
+    .hero{position:relative;height:84vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+    .hero .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1544511916-0148ccdeb877?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
+    .hero .veil{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.3), rgba(0,0,0,0))}
+    .hero .content{position:relative;max-width:880px;padding:0 24px;color:#fff}
+    .hero h1{font-weight:800;letter-spacing:-.02em;font-size:42px;line-height:1.1}
+    .hero p{opacity:.92;margin-top:12px;font-size:18px}
+    .hero .cta{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+    @media(min-width:768px){.hero h1{font-size:64px}}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    @media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+    .stat{padding:24px;text-align:center;border-radius:var(--radius);background:var(--paper-2);border:1px solid var(--border);box-shadow:var(--shadow)}
+    .stat .v{font-weight:800;font-size:28px}
+    .stat .l{margin-top:6px;color:var(--muted);font-size:14px}
+
+    /* Grids */
+    .grid-2{display:grid;grid-template-columns:1fr;gap:24px}
+    @media(min-width:1024px){.grid-2{grid-template-columns:1.2fr .8fr}}
+    .gallery{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+    @media(min-width:1024px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    .gallery .item{overflow:hidden;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .gallery .item img{height:260px;width:100%;object-fit:cover;transition:transform .4s}
+    .gallery .item:hover img{transform:scale(1.06)}
+
+    /* Services / Process / Reviews */
+    .cards{display:grid;gap:16px}
+    @media(min-width:768px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.cards{grid-template-columns:repeat(4,1fr)}}
+    .card-inner{padding:24px}
+    .muted{color:var(--muted)}
+
+    /* CTA */
+    .cta-band{border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .cta-bg{background:linear-gradient(90deg, var(--sky), #22d3ee);color:#fff;padding:40px 24px}
+
+    /* Contact */
+    form{display:grid;gap:14px}
+    @media(min-width:768px){form{grid-template-columns:1fr 1fr}}
+    label{font-size:12px;color:var(--muted)}
+    input, textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);background:#fff}
+
+    /* Simple reveal animations */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <div class="container">
+      <div class="row">
+        <a href="#top" class="brand" style="font-weight:800;font-size:20px;letter-spacing:-.02em">Aqua Scape</a>
+        <nav class="links">
+          <a href="#work">Our Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact" class="btn btn-primary cta">Free Quote</a>
+        </nav>
+        <button aria-label="Toggle menu" class="burger" id="burger">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile" id="mobile">
+      <a href="#work">Our Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="btn btn-primary" style="margin-top:8px">Free Quote</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero section" aria-label="Hero">
+    <div class="bg"></div>
+    <div class="veil"></div>
+    <div class="content reveal">
+      <h1>We Transform Backyards with Stunning Custom Pools</h1>
+      <p>Design • Build • Remodel • Weekly Service in El Paso</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="#work" class="btn btn-ghost">See Our Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section" aria-label="Stats">
+    <div class="container stats reveal">
+      <div class="stat"><div class="v">5</div><div class="l">Years Experience</div></div>
+      <div class="stat"><div class="v">450+</div><div class="l">Projects Delivered</div></div>
+      <div class="stat"><div class="v">4.9/5</div><div class="l">Average Reviews</div></div>
+      <div class="stat"><div class="v">Yes</div><div class="l">Licensed & Insured</div></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="section" aria-label="Our Work">
+    <div class="container">
+      <div class="grid-2">
+        <div class="reveal">
+          <h2 style="font-size:36px;letter-spacing:-.02em;margin:0">Our Work</h2>
+          <p class="muted" style="margin-top:8px;max-width:640px">A small sample of recent backyard transformations. Want to see more? Ask for our full portfolio during your free consultation.</p>
+          <div style="margin-top:16px"><a class="btn btn-primary" href="#contact">Start Your Design</a></div>
+        </div>
+        <div></div>
+      </div>
+      <div class="gallery" style="margin-top:24px">
+        <div class="item reveal"><img alt="Geometric pool with waterfall spa" src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="item reveal"><img alt="Freeform pool with lighting"      src="https://images.unsplash.com/photo-1523419409543-a7ea0c172d1e?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="item reveal"><img alt="Modern lap pool"                   src="https://images.unsplash.com/photo-1501418611786-e29f9929fe9d?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="item reveal"><img alt="Backyard oasis with pergola"       src="https://images.unsplash.com/photo-1506976785307-8732e854ad75?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="item reveal"><img alt="Luxury resort-style pool"          src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="item reveal"><img alt="Night-lit pool and spa"            src="https://images.unsplash.com/photo-1530999811665-75f8023fa221?q=80&w=1200&auto=format&fit=crop"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section" style="background:var(--paper-2)" aria-label="Services">
+    <div class="container">
+      <h2 class="reveal" style="font-size:36px;letter-spacing:-.02em;margin:0">Services</h2>
+      <p class="reveal muted" style="margin-top:8px;max-width:640px">Everything you need for a beautiful, low‑maintenance pool—designed, built, and cared for by the same trusted local team.</p>
+      <div class="cards" style="margin-top:24px">
+        <div class="card reveal"><div class="card-inner"><h3>Custom Pool Design & Build</h3><p class="muted">Turn‑key new pool construction tailored to your space, style, and budget.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Pool Remodeling</h3><p class="muted">Resurfacing, tile, coping, lighting, Baja shelves, spas, and water features.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Weekly Service</h3><p class="muted">Reliable cleaning, chemistry balancing, equipment checks, and repairs.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h3>Automation & Energy Upgrades</h3><p class="muted">Smart controls, variable‑speed pumps, heaters, and LED lighting.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section" aria-label="Process">
+    <div class="container">
+      <h2 class="reveal" style="font-size:36px;letter-spacing:-.02em;margin:0">How It Works</h2>
+      <div class="cards" style="margin-top:24px">
+        <div class="card reveal"><div class="card-inner"><div style="display:flex;gap:10px;align-items:center"><div style="background:var(--sky);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-weight:700">1</div><h3>Design & 3D Render</h3></div><p class="muted">We measure your space and present a custom 3D concept with finishes and lighting.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><div style="display:flex;gap:10px;align-items:center"><div style="background:var(--sky);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-weight:700">2</div><h3>Permits & Schedule</h3></div><p class="muted">We handle the paperwork, HOA, and utilities to keep things moving.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><div style="display:flex;gap:10px;align-items:center"><div style="background:var(--sky);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-weight:700">3</div><h3>Build & Quality Checks</h3></div><p class="muted">Excavation, plumbing, steel, shotcrete, tile/coping, decking—inspected at each stage.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><div style="display:flex;gap:10px;align-items:center"><div style="background:var(--sky);color:#fff;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-weight:700">4</div><h3>Start‑up & Handover</h3></div><p class="muted">We balance the water, train you on equipment, and set up maintenance.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section" style="background:var(--paper-2)" aria-label="Reviews">
+    <div class="container">
+      <h2 class="reveal" style="font-size:36px;letter-spacing:-.02em;margin:0">Happy Homeowners</h2>
+      <div class="cards" style="margin-top:24px">
+        <div class="card reveal"><div class="card-inner"><p>“They completely transformed our backyard—start to finish was organized, fast, and the quality is unreal.”</p><div style="margin-top:12px;font-weight:600">— Jessica R.</div></div></div>
+        <div class="card reveal"><div class="card-inner"><p>“Design team nailed the look we wanted. Our new pool is the star of every get‑together.”</p><div style="margin-top:12px;font-weight:600">— The Millers</div></div></div>
+        <div class="card reveal"><div class="card-inner"><p>“Communication was great and the crew was respectful. Five stars all around!”</p><div style="margin-top:12px;font-weight:600">— Andre P.</div></div></div>
+        <div class="card reveal"><div class="card-inner"><p>“Professional, transparent pricing, and beautiful craftsmanship. Highly recommend.”</p><div style="margin-top:12px;font-weight:600">— Morgan L.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section" aria-label="Call to Action">
+    <div class="container">
+      <div class="cta-band">
+        <div class="cta-bg reveal">
+          <h3 style="margin:0;font-size:32px;letter-spacing:-.02em">Ready to love your backyard?</h3>
+          <p style="margin:8px 0 0;opacity:.95;max-width:720px">Book a free on‑site consultation and 3D design preview.</p>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#contact" class="btn btn-primary" style="background:#fff;color:#0f172a">Get My Free Quote</a>
+            <a href="tel:+1-915-845-2782" class="btn btn-ghost">Call (915)845-2782</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" style="background:var(--paper-2)" aria-label="Contact">
+    <div class="container">
+      <h2 class="reveal" style="font-size:36px;letter-spacing:-.02em;margin:0">Get a Free Quote</h2>
+      <p class="reveal muted" style="margin-top:8px;max-width:640px">Tell us about your project and we’ll reach out within one business day.</p>
+      <form class="reveal" style="margin-top:20px" onsubmit="event.preventDefault(); window.location.href='mailto:info@aquascape.designscape.design?subject=Pool%20Quote%20Request'">
+        <div>
+          <label>Full Name</label>
+          <input placeholder="Jane Doe" required />
+        </div>
+        <div>
+          <label>Phone</label>
+          <input placeholder="(915)845-2782" />
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" required />
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Project Details</label>
+          <textarea placeholder="New build or remodel? Yard size? Features (spa, baja shelf, lighting, water features, pergola)..."></textarea>
+        </div>
+        <div style="grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit">Request Quote</button>
+          <a href="mailto:info@aquascape.designscape.design" style="color:var(--sky-700);text-decoration:underline">Or email info@aquascape.design</a>
+        </div>
+      </form>
+
+      <div class="cards" style="margin-top:28px">
+        <div class="card reveal"><div class="card-inner"><h4>Service Area</h4><p class="muted">El Paso and surrounding communities.</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h4>Hours</h4><p class="muted">Mon–Fri 8am–6pm</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h4>License</h4><p class="muted">ROC #000000 • Bonded • Insured</p></div></div>
+        <div class="card reveal"><div class="card-inner"><h4>Contact</h4><p class="muted">(915)845-2782 • info@aquascape.design</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="padding:40px 24px;display:grid;gap:16px;grid-template-columns:1fr;align-items:start">
+      <div style="font-weight:800;font-size:20px">Aqua Scape</div>
+      <p class="muted" style="max-width:520px">Local pool company crafting resort‑style backyards with quality construction and honest communication.</p>
+      <div style="font-size:12px;color:#64748b;padding:8px 0 24px">© <span id="year"></span> Aqua Scape. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const mobile = document.getElementById('mobile');
+    burger.addEventListener('click', ()=>{
+      mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Simple reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
